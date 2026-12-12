@@ -26,7 +26,10 @@ turned on the constitution itself).
 **Gating — RESOLVED 2026-07-24/25.** The rig is back. The Gen8 and the NAS are on the tailnet again (root
 cause: the NAS had been statically addressed on a subnet that no longer existed, which also explains the
 expired keys), and the Windows box is enrolled and reachable. ChromaDB never lost data and is serving the
-corpora again (`alife_lineage` ~340k, `faithh_knowledge_base` ~56k, `+v2` ~34k, `governance_corpus` ~19k).
+corpora again (as of 2026-07-25: `alife_lineage` ~340k, `faithh_knowledge_base` ~56k, `+v2` ~34k,
+`governance_corpus` ~19k). **Update 2026-11-02:** those counts are history. `alife_lineage` moved out of Chroma
+into SQLite; `faithh_knowledge_base` was archived and dropped (the `_v2` collection supersedes it);
+`governance_corpus` is not on the live instance.
 The constitution's *structural* work remains at natural completeness; the **dataset** is now unblocked and
 the **comparative world-policy deep-dive** stays banked. Still down: the PVE host and the FAITHH VM
 (rebuild pending — both vzdump backups verified present on the NAS).
