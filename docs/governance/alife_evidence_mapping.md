@@ -582,6 +582,11 @@ untested diversity-half. First design (penalty-defined spatial zones) does **not
 strategy floods both zones (competitive exclusion / **Gause's principle**), even at near-lethal penalty.
 Redesign pending: true **resource partitioning** (separate per-zone carrying capacity). No word yet.
 
+**C4 update (synced 2026-12-11) — `niche-maintains-diversity` (CONFIRMED, 6 of 8 seeds).** The redesign
+ran: alife's `CONSTELLA_TO_EXPERIMENTS.md` records the word as confirmed on 2026-07-10 (Rust sim, 6 of 8
+seeds). The "no word yet" above is the 2026-07-09 state, kept as history. Six of eight is a thin margin; a
+16-seed rerun is queued in `EXPERIMENTS.md` (S7), with a downgrade to *candidate* if it does not hold.
+
 ### Word-status ledger (this bridge = the revisable layer)
 
 | word / finding | tier | receipt |
@@ -598,6 +603,7 @@ Redesign pending: true **resource partitioning** (separate per-zone carrying cap
 | transmission-trades-diversity (precedent-following is bounded & double-edged) | **confirmed** | C3 (resolves Exp 8's 2/4); `civic_tome.md` |
 | adaptation-speed-limit (collapse is the adversary/agent speed ratio) | **confirmed** | C1 (Exp 5 in Rust); `tokens_astris_auctor.md` |
 | reintegration-over-exclusion (restorative beats punitive; harm must be addressed) | **confirmed** | C2 (agent-vs-agent); `penumbra_accord.md` |
+| niche-maintains-diversity (uniform environment converges; niches with independent capacity keep diversity) | **confirmed** (thin: 6 of 8 seeds) | C4 redesign (Rust, 2026-07-10); alife `CONSTELLA_TO_EXPERIMENTS.md` |
 | predictability law (predictable→converge / unpredictable→diversify) | **asserted** (spine supported) | SYNTHESIS.md |
 | unpredictability's value is structure-dependent | **asserted** | B1 + flip crux |
 | regularity-buffers-uniform-stress | **candidate** | B1 (14-seed monotonic) |
