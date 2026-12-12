@@ -1,7 +1,17 @@
 # Stochastic Resonance Hypothesis (2026-04-02)
 
-**Status:** Observed in Band 2 experiments, not yet confirmed
-**Source:** Band 2 generations 4-5, 10-run oracle randomness aggregate
+**Status:** Inconclusive. Observed in Band 2 generations 4-5; the generation 6/7 noise sweep was a null
+(see [Update](#update-2026-12-11-the-gen-67-noise-sweep-was-a-null)). Not confirmed, not refuted.
+**Source:** Band 2 generations 4-5, 10-run oracle randomness aggregate; alife `SANDBOX_REVIEW.md` §3
+
+## Update (2026-12-11): the gen 6/7 noise sweep was a null
+
+A noise sweep was run in generations 6 and 7. alife's `SANDBOX_REVIEW.md` §3 records the result as a
+**null**: the gap between Population B and Population A flips sign between runs.
+
+Those runs are tiny (30 agents, 15 ticks), so this reads as **inconclusive**, not **refuted**. The text
+below is the original 2026-04-02 note, kept as written; read its "consistently outperformed" as a
+description of the generation 5 aggregate only.
 
 ## Observation
 
