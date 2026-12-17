@@ -89,8 +89,8 @@ Make the logic core coherent and referenceable:
 5. ~~Doc-tree clarity~~ — DONE 2026-07-02 (both READMEs labeled: frameworks/ =
    frozen snapshots, constella/ = living docs)
 6. ~~Write the Constella-Harmony Bridge document~~ — DONE 2026-07-02:
-   harmony/docs/constella_harmony_bridge_v1.0.0.md (10-row mapping, design-checklist
-   + FAITHH-reasoning + FGS-pilot uses, falsifiability boundary)
+   harmony/docs/constella_harmony_bridge_v1.0.0.md (10-row mapping, design-checklist +
+   FAITHH-reasoning + FGS-pilot uses, falsifiability boundary)
 
 **Core pass: 5 of 6 items complete.** Remaining: item 3 (advance RFC 001) — best done
 when Gen8 returns and the telemetry inputs are live again.
@@ -99,14 +99,14 @@ when Gen8 returns and the telemetry inputs are live again.
 
 ### Governance specs (docs/governance/)
 
-+ tokens_astris_auctor.md — DONE
-+ ucf.md — DONE (joule anchor rewrite landed 2026-07-02, core pass #2)
-+ penumbra_accord.md — DONE (case-duplicate stubs removed 2026-07-02)
-+ founding_hypothesis.md — DONE
+- tokens_astris_auctor.md — DONE
+- ucf.md — DONE (joule anchor rewrite landed 2026-07-02, core pass #2)
+- penumbra_accord.md — DONE (case-duplicate stubs removed 2026-07-02)
+- founding_hypothesis.md — DONE
 
 ### RFCs
 
-+ 001-proof-of-life-consensus.md — DRAFT (core pass #3)
+- 001-proof-of-life-consensus.md — DRAFT (core pass #3)
 
 ### PET device — design phase, parked behind core pass (VisionFive 2 not ordered)
 
