@@ -1,6 +1,6 @@
 # Constella status
 
-Last updated: 2026-12-17 (`REVIEW.md` pass; prior refreshes 2026-12-11, 2026-07-25, 2026-07-11)
+Last updated: 2026-12-18 (dataset first cut + PoL duplicate resolved; prior refreshes 2026-12-17 `REVIEW.md` pass, 2026-12-11, 2026-07-25, 2026-07-11)
 
 ## Where we are (2026-12-17)
 
@@ -14,9 +14,12 @@ The July sections below are still the structural picture. What changed since:
   result, and the Chroma collection counts below were dated.
 - **2026-12-17:** a `REVIEW.md` pass brought INDEX, README and this file up to date. It changed no tier and
   no receipt.
+- **2026-12-18:** the training dataset's first cut was built (`data/training/constella_words.jsonl`, 24
+  records from the ledger and the tiered rules), and the Proof of Life duplicate was resolved (INDEX issue
+  D): `rfcs/001` is canonical and the governance copy is a pointer.
 
-Unchanged since July: zero pilots; the training dataset is unblocked but not built; RFC 001 is still a
-draft; the Proof of Life duplicate and the `map_of_intent.md` stub are still open (INDEX issues D and B).
+Unchanged since July: zero pilots; RFC 001 is still a draft; the `map_of_intent.md` stub is still open
+(INDEX issue B).
 
 **Not re-checked on 2026-12-17:** the hardware state (PVE host, FAITHH VM, Chroma) and the alife repo. Those
 lines keep their own dates below; treat them as *asserted as of that date*.
@@ -61,7 +64,7 @@ listed `alife_lineage` ~340k, `faithh_knowledge_base` ~56k, its `_v2` successor 
 Older docs that name the retired collections (`docs/experiments/alife_governance_seeding_v0.1.md`,
 `docs/alife/experiments/frequency-cascade-lineage.md`) describe the setup at the time they were written.
 
-The constitution's *structural* work remains at natural completeness; the **dataset** is now unblocked and
+The constitution's *structural* work remains at natural completeness; the **dataset** has a first cut (2026-12-18) and
 the **comparative world-policy deep-dive** stays banked. Still down: the PVE host and the FAITHH VM
 (rebuild pending — both vzdump backups verified present on the NAS).
 
@@ -120,13 +123,17 @@ when Gen8 returns and the telemetry inputs are live again.
 
 ## Next actions (updated 2026-07-25; item 5 added 2026-12-17)
 
-1. **UNBLOCKED (rig online 2026-07-24):** build the training **dataset** from the constitution + receipts
-   (already in `WORD_SCHEMA`/observation shape); merge the new work into old `main` on the Windows/Gen8
-   boxes. See `docs/governance/adaptive_loop.md` steps 5–7.
+1. **FIRST CUT BUILT 2026-12-18:** the training **dataset** from the constitution + receipts is
+   `data/training/constella_words.jsonl` (24 records: the 18 ledger rows + 6 tiered rules), rebuilt by
+   `scripts/build_training_dataset.py` and checked by `tests/test_build_training_dataset.py`. Still open:
+   receipt *commands* (they live in alife, not here), Civic Tome entries (none in the new format yet), and
+   merging the new work into old `main` on the Windows/Gen8 boxes. See `docs/governance/adaptive_loop.md`
+   steps 5–7.
 2. **Pre-rig, optional:** scope the **comparative world-policy deep-dive** (the evidence that backs the
    harm-gradient / privacy-dial boundaries); let the value-boundaries stay drafts until then.
 3. **Carried from the core pass:** advance `rfcs/001-proof-of-life-consensus.md` (live Gen8 telemetry is
-   available again) and resolve the PoL duplicate (rfcs/001 vs docs/governance/proof_of_life_consensus.md).
+   available again). ~~Resolve the PoL duplicate~~ — DONE 2026-12-18: `rfcs/001` is canonical and
+   `docs/governance/proof_of_life_consensus.md` is a pointer to it.
 4. FGS coalition decision: is Floating Garden the first real Constella governance pilot?
 5. Evidence queue: [`EXPERIMENTS.md`](EXPERIMENTS.md) — A1–A3 are the active tests; everything else waits
    for its trigger.

@@ -74,7 +74,7 @@ traces each idea from origin to today.
 - Work tagged `speculative` (much of the attestation, PET-device, and chain material) is
   **thinking on paper** — the tiers tell you what's what.
 - The structural design work is at a natural completeness (see [STATUS.md](STATUS.md)); the current
-  frontier is the training dataset (unblocked when the hardware came back in July 2026; not built yet) and
+  frontier is the training dataset (first cut built 2026-12-18 in `data/training/`; Civic Tome entries pending) and
   grounding the newer value-boundaries in real cases (the
   [comparative deep-dive](docs/reference/real_world_harm_cases.md), just begun).
 - What still lacks evidence is listed claim by claim in [EXPERIMENTS.md](EXPERIMENTS.md), each with a small

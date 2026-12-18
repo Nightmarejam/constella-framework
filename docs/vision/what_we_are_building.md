@@ -106,7 +106,7 @@ This is not vaporware. The substrate is running.
 | Token spec | Astris + Auctor dual-token system documented |
 | UCF spec | Universal Civic Floor formula documented |
 | Penumbra Accord | Restorative justice framework documented |
-| Proof of Life RFC | Draft at docs/governance/proof_of_life_consensus.md |
+| Proof of Life RFC | Draft at rfcs/001-proof-of-life-consensus.md |
 | ALife experiments | Generation 5+, dual-population resource dynamics |
 
 What doesn't exist yet:
