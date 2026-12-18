@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verdict_envelope.schema.json",
+  "title": "Verdict envelope report",
+  "description": "Output of `python tools/verdict_envelope.py --json`: one two-axis envelope (provenance, resistance) per constella word record. See docs/reference/verdict_envelope.md. The enums repeat tools/attestation_schema (TIERS, VERDICTS, ACT); tests/test_verdict_envelope.py fails if they drift.",
+  "type": "object",
+  "required": ["schema", "version", "attestation_schema", "source", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "verdict_envelope"},
+    "version": {"type": "string"},
+    "attestation_schema": {"type": "string", "description": "SCHEMA_VERSION of the vendored attestation schema the report was computed with"},
+    "source": {"type": "string", "description": "file name the records were read from"},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/envelope"}}
+  },
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "required": ["line", "name", "stated", "provenance", "stage", "qualifier", "receipt", "resistance", "verdict", "applied", "problems"],
+      "additionalProperties": false,
+      "properties": {
+        "line": {"type": "integer", "minimum": 1, "description": "line of the record in the source file"},
+        "name": {"type": "string", "description": "the word or finding, as written"},
+        "stated": {"type": "string", "description": "the tier label as written in the record, markdown emphasis removed"},
+        "provenance": {
+          "description": "axis 1: what backs the claim. null when the stated label is not a tier or a stage",
+          "enum": ["confirmed", "asserted", "speculative", "refuted", null]
+        },
+        "stage": {
+          "description": "a ledger label that is not a tier; it sits on a provenance tier instead of adding one",
+          "enum": ["candidate", null]
+        },
+        "qualifier": {"type": "string", "description": "whatever follows the tier word in the stated label, kept verbatim"},
+        "receipt": {"type": "boolean", "description": "true when the record's receipt cell is not empty"},
+        "resistance": {
+          "description": "axis 2: gate friction, 0 (go) to 4 (never). null when provenance is null",
+          "enum": [0, 1, 2, 3, 4, null]
+        },
+        "verdict": {"enum": ["CONCLUSION", "STATEMENT", "NEEDS-EVIDENCE", "REJECT", null]},
+        "applied": {
+          "description": "what a gate does with the record at this resistance; speculative and refuted are never applied",
+          "enum": ["run", "needs a written reason", "needs a named approval", "never", null]
+        },
+        "problems": {"type": "array", "items": {"type": "string"}, "description": "empty when the record maps cleanly"}
+      }
+    }
+  }
+}
