@@ -40,6 +40,9 @@ The tables live in [`attestation_schema.generated.md`](attestation_schema.genera
 | speculative | statement | belief, metaphor | 0–3, never applied |
 | refuted | conclusion | fact, observation | 3–4, never offered as support |
 
+The single resistance value a constella record gets inside each range, and a validator that reports it for
+every word in the ledger, are in [`verdict_envelope.md`](verdict_envelope.md) (first step, 2026-12-18).
+
 ## Nature and nurture
 
 The schema is **nature**: fixed, versioned (`SCHEMA_VERSION`), fingerprinted (`PIN.json`), changed only by a
