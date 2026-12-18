@@ -73,7 +73,7 @@ reflectively, and safely:**
 | 2 constitution grounded | ✅ built (evidence bridge, zero drift) |
 | 3 new boundaries → test | 🟡 in progress (heart-layer drafted; boundaries await evidence) |
 | 4 Civic Tome record | 🟡 structure built (entry format); real entries pending |
-| 5 dataset | ⚪ gated by the rig |
+| 5 dataset | 🟡 first cut built 2026-12-18 (`data/training/constella_words.jsonl`: ledger words + tiered rules; Tome entries pending) |
 | 6 model (two-tier) | ⚪ future |
 | 7 self-amendment | ⚪ design/aspiration (this doc) |
 

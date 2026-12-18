@@ -1,6 +1,6 @@
 # Constella status
 
-Last updated: 2026-07-25 (rig-online refresh; prior pass 2026-07-11)
+Last updated: 2026-12-18 (dataset first cut + PoL duplicate resolved; prior pass 2026-07-25, rig-online refresh)
 
 ## Where we are (2026-07-11)
 
@@ -88,11 +88,15 @@ when Gen8 returns and the telemetry inputs are live again.
 
 ## Next actions (updated 2026-07-25)
 
-1. **UNBLOCKED (rig online 2026-07-24):** build the training **dataset** from the constitution + receipts
-   (already in `WORD_SCHEMA`/observation shape); merge the new work into old `main` on the Windows/Gen8
-   boxes. See `docs/governance/adaptive_loop.md` steps 5–7.
+1. **FIRST CUT BUILT 2026-12-18:** the training **dataset** from the constitution + receipts is
+   `data/training/constella_words.jsonl` (24 records: the 18 ledger rows + 6 tiered rules), rebuilt by
+   `scripts/build_training_dataset.py` and checked by `tests/test_build_training_dataset.py`. Still open:
+   receipt *commands* (they live in alife, not here), Civic Tome entries (none in the new format yet), and
+   merging the new work into old `main` on the Windows/Gen8 boxes. See `docs/governance/adaptive_loop.md`
+   steps 5–7.
 2. **Pre-rig, optional:** scope the **comparative world-policy deep-dive** (the evidence that backs the
    harm-gradient / privacy-dial boundaries); let the value-boundaries stay drafts until then.
 3. **Carried from the core pass:** advance `rfcs/001-proof-of-life-consensus.md` (live Gen8 telemetry is
-   available again) and resolve the PoL duplicate (rfcs/001 vs docs/governance/proof_of_life_consensus.md).
+   available again). ~~Resolve the PoL duplicate~~ — DONE 2026-12-18: `rfcs/001` is canonical and
+   `docs/governance/proof_of_life_consensus.md` is a pointer to it.
 4. FGS coalition decision: is Floating Garden the first real Constella governance pilot?

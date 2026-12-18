@@ -23,7 +23,7 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
 | `founding_hypothesis.md` | The premise | "if everyone knew what worth was, fewer would take advantage" (honest unprovable start) | stable |
 | `ucf.md` | Universal Civic Floor | joule-anchored; `UCF = min(BasePop×H, 0.25×Surplus)`; joule anchor DONE 2026-07-02 | **current** |
 | `tokens_astris_auctor.md` | Dual token (merit/voice) | Astris **joule-anchored** `A_gain=(J_v/R_JA)×C_q×V_p×R_s`, 2%/wk uniform decay; Auctor 1/person/epoch, resets | **current** |
-| `proof_of_life_consensus.md` | Personhood/consensus | verified human presence replaces raw compute; backs Auctor uniqueness | draft 2026-05-24 |
+| `proof_of_life_consensus.md` | Personhood/consensus | verified human presence replaces raw compute; backs Auctor uniqueness | **pointer** → `rfcs/001-proof-of-life-consensus.md` (draft 2026-05-24) |
 | `penumbra_accord.md` | Restorative justice | Declare Harm → Mediation → Repair Contract → Reintegration | present |
 | `civic_tome.md` | Authoritative record | versioned protocols / precedents / rulings (amendment vehicle); **entry format** added (the observation shape) 2026-07-11 | **current** |
 | `temporal_floor.md` | Right to fallow time | a floor on *time* (sibling to UCF's floor on resources); anti-time-extraction; the civic Yin-return | draft 2026-07-10 |
@@ -52,8 +52,10 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
   receipts there). ✅ The **term-collision is RESOLVED** — `ucf.md` now has its "Two floors under one name"
   section (unconditional *dignity* floor vs targeted *diversity-maintenance* pulse). The three-mechanism
   finding also gained a scope caveat (context-dependent under cyclical drain).
-- **D — Proof of Life is duplicated** across `docs/governance/proof_of_life_consensus.md` and
-  `rfcs/001-proof-of-life-consensus.md`. Pick the canonical one.
+- **D — Proof of Life duplicate RESOLVED ✅ (2026-12-18).** `rfcs/001-proof-of-life-consensus.md` is
+  canonical (it is still a draft RFC, and STATUS, the root README and RFC 002 track it there).
+  `docs/governance/proof_of_life_consensus.md` is now a short pointer to it; the two had been
+  byte-identical, so no text was lost.
 - **E — Legacy Astris exemption removed** (2026-07, this session): non-decaying elite merit was
   an entrenchment/stasis vector the sandbox has a receipt against. Decay is now uniform.
 
