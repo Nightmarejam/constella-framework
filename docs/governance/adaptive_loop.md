@@ -73,7 +73,7 @@ reflectively, and safely:**
 | 2 constitution grounded | ✅ built (evidence bridge, zero drift) |
 | 3 new boundaries → test | 🟡 in progress (heart-layer drafted; boundaries await evidence) |
 | 4 Civic Tome record | 🟡 structure built (entry format); real entries pending |
-| 5 dataset | ⚪ gated by the rig |
+| 5 dataset | ⚪ not built (unblocked 2026-07-24 when the rig came back) |
 | 6 model (two-tier) | ⚪ future |
 | 7 self-amendment | ⚪ design/aspiration (this doc) |
 
