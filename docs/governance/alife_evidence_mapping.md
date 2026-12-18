@@ -517,6 +517,10 @@ fails-when / receipt. `~/Projects/alife/CONSTELLA_TO_EXPERIMENTS.md` holds the f
 > cheaply and anticipatorily, once they are *predictable*. Do not sync entrainment into a mechanic doc
 > until that home exists. (`anticipation` *does* stay near the Civic Tome as a soft-match: precedents guide
 > future decisions ≈ pattern-memory.)
+>
+> **Update (2026-12-17 review pass).** That home now exists: `governance_cadence.md` (drafted 2026-07-10)
+> cites `entrainment` as its sandbox backing. The note above and the ledger row's "needs a governance
+> cadence mechanism" wording are the 2026-07-09 state, kept as history. Tier and receipt are unchanged.
 
 - *claim:* under a predictable periodic resource rhythm, a population's internal clock **locks to the
   environment period and tracks it**; phase alignment is nurture-dominant (environmental calibration) with
@@ -617,6 +621,7 @@ the count of confirmed words is tracked as the sandbox earns them.
 ---
 
 *Document owner: Jonathan Morales*
-*Last updated: 2026-07-09 (C3 word-sync + entrainment re-home; was March 2026)*
+*Last updated: 2026-12-17 (review pass: entrainment home noted; no tier or receipt changed). Before that:
+2026-12-11 (`niche-maintains-diversity` synced), 2026-07-09 (C3 word-sync + entrainment re-home), March 2026.*
 *Next update: After Exp 10 or first pilot data*
 *Never delete entries — mark as superseded if revised*

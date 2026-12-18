@@ -20,7 +20,7 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
 | Doc | Defines | Key mechanism / formula | Status |
 |---|---|---|---|
 | `core_framework.md` | Purpose & flow | resonant/regenerative; "prevent stagnation via feedback & renewal" (anti-stasis principle) | draft v1.0 |
-| `founding_hypothesis.md` | The premise | "if everyone knew what worth was, fewer would take advantage" (honest unprovable start) | stable |
+| `founding_hypothesis.md` | The premise | "if everyone knew what worth was, fewer would take advantage" (honest unprovable start) | text settled; an *unprovable assumption*, not a `stable`-tier claim |
 | `ucf.md` | Universal Civic Floor | joule-anchored; `UCF = min(BasePop×H, 0.25×Surplus)`; joule anchor DONE 2026-07-02 | **current** |
 | `tokens_astris_auctor.md` | Dual token (merit/voice) | Astris **joule-anchored** `A_gain=(J_v/R_JA)×C_q×V_p×R_s`, 2%/wk uniform decay; Auctor 1/person/epoch, resets | **current** |
 | `proof_of_life_consensus.md` | Personhood/consensus | verified human presence replaces raw compute; backs Auctor uniqueness | **pointer** → `rfcs/001-proof-of-life-consensus.md` (draft 2026-05-24) |
@@ -33,8 +33,8 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
 | `adaptive_loop.md` | Full pipeline + self-amendment | sandbox → constitution → record → dataset → two-tier model → **self-amend** → back; *model proposes, humans decide* | draft 2026-07-11 |
 | `constella_governance_v0.1.md` | Governance overview | separates fiat comp / Astris issuance / governance | draft v0.1 |
 | `compliance_overlay_us.md` | US legal mapping | UCF↔poverty lines, Astris↔tax, Auctor↔voting (HARD-walled from elections), Penumbra↔RJ | draft v0.1 |
-| `alife_evidence_mapping.md` | Sandbox → constitution | three-mechanism system: founding diversity + **targeted maintenance floor (threshold-activated)** + tolerance of minimum-compliance | **living — needs sync C** |
-| `map_of_intent.md` | (intended: intent map) | — | **BROKEN — see B** |
+| `alife_evidence_mapping.md` | Sandbox → constitution | three-mechanism system: founding diversity + **targeted maintenance floor (threshold-activated)** + tolerance of minimum-compliance | **living** — synced, last word added 2026-12-11 (see C) |
+| `map_of_intent.md` | (intended: intent map) | — | **stub — needs authoring (see B)** |
 | `README.md` | pointer index | links to the above | ok |
 
 ## Open drift / issues (the reasons to keep this index)
@@ -52,12 +52,25 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
   receipts there). ✅ The **term-collision is RESOLVED** — `ucf.md` now has its "Two floors under one name"
   section (unconditional *dignity* floor vs targeted *diversity-maintenance* pulse). The three-mechanism
   finding also gained a scope caveat (context-dependent under cyclical drain).
+  **Drift of one found 2026-12-07, fixed 2026-12-11:** `niche-maintains-diversity` was confirmed in alife on
+  2026-07-10 but this repo's ledger still said "no word yet"; the word is now in the ledger (PR #79). The
+  2026-12-17 review pass could not re-read the alife repo, so "zero drift" is **as of 2026-12-11**, not
+  re-verified since.
 - **D — Proof of Life duplicate RESOLVED ✅ (2026-12-18).** `rfcs/001-proof-of-life-consensus.md` is
   canonical (it is still a draft RFC, and STATUS, the root README and RFC 002 track it there).
   `docs/governance/proof_of_life_consensus.md` is now a short pointer to it; the two had been
   byte-identical, so no text was lost.
 - **E — Legacy Astris exemption removed** (2026-07, this session): non-decaying elite merit was
   an entrenchment/stasis vector the sandbox has a receipt against. Decay is now uniform.
+
+## Related docs outside this folder
+
+- [`EXPERIMENTS.md`](../../EXPERIMENTS.md) (added 2026-12-07) — every claim that still lacks evidence, each
+  with a small test, a pass/fail bar and a way to stop.
+- [`real_world_harm_cases.md`](../reference/real_world_harm_cases.md) — the comparative deep-dive (three
+  cases so far; its unverified figures are still flagged).
+- [`confirmability.md`](../reference/confirmability.md) — the tier rules every status above inherits.
+- [`REVIEW.md`](../../REVIEW.md) — the checklist that keeps this index current.
 
 ## Already-answered (stop re-deriving these)
 

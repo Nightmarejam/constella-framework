@@ -9,6 +9,7 @@ Index of governance, policy, and framing documents for the Constella Framework.
 
 ## Framework & compliance
 
+- [Canonical index](INDEX.md) — every spec with its status and open issues. Start here.
 - [Core framework](core_framework.md)
 - [Compliance overlay (US)](compliance_overlay_us.md)
 - [Map of intent](map_of_intent.md)
@@ -18,6 +19,15 @@ Index of governance, policy, and framing documents for the Constella Framework.
 - [Penumbra Accord](penumbra_accord.md)
 - [Tokens: Astris / Auctor](tokens_astris_auctor.md)
 - [UCF](ucf.md)
+- [Temporal Floor](temporal_floor.md)
+- [Proof of Life consensus](proof_of_life_consensus.md)
+
+## Heart + record layer (2026-07)
+
+- [Governance Cadence](governance_cadence.md)
+- [Harm & Repair](harm_and_repair.md)
+- [Observability Layer](observability_layer.md)
+- [The Adaptive Loop](adaptive_loop.md) — the capstone
 
 ## Civic narrative
 
