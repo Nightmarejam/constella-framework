@@ -1,8 +1,9 @@
 # Constella status
 
-Last updated: 2026-12-18 (dataset first cut + PoL duplicate resolved; prior refreshes 2026-12-17 `REVIEW.md` pass, 2026-12-11, 2026-07-25, 2026-07-11)
+Last updated: 2026-12-25 (Chroma live-collection note + repo-evidence refresh; prior refreshes 2026-12-18 dataset
+first cut + PoL duplicate resolved, 2026-12-17 `REVIEW.md` pass, 2026-12-11, 2026-07-25, 2026-07-11)
 
-## Where we are (2026-12-17)
+## Where we are (2026-12-17, entries added through 2026-12-25)
 
 The July sections below are still the structural picture. What changed since:
 
@@ -16,12 +17,19 @@ The July sections below are still the structural picture. What changed since:
   no receipt.
 - **2026-12-18:** the training dataset's first cut was built (`data/training/constella_words.jsonl`, 24
   records from the ledger and the tiered rules), and the Proof of Life duplicate was resolved (INDEX issue
-  D): `rfcs/001` is canonical and the governance copy is a pointer.
+  D): `rfcs/001` is canonical and the governance copy is a pointer. The same day the verdict envelope v0.1
+  landed (`docs/reference/verdict_envelope.md`, `tools/verdict_envelope.py`,
+  `schemas/verdict_envelope.schema.json`, `tests/test_verdict_envelope.py`): a read-only report, no tier or
+  receipt changed.
+- **2026-12-21:** CI (`.github/workflows/docs-ci.yml`) now runs the Python tests and
+  `scripts/build_training_dataset.py --check` on every run.
+- **2026-12-25:** the Chroma note below gained the live-collection line (the bulk collection and
+  `faithh_curated`). Docs only; nothing was re-checked live.
 
 Unchanged since July: zero pilots; RFC 001 is still a draft; the `map_of_intent.md` stub is still open
 (INDEX issue B).
 
-**Not re-checked on 2026-12-17:** the hardware state (PVE host, FAITHH VM, Chroma) and the alife repo. Those
+**Not re-checked on 2026-12-17 (nor on 2026-12-25):** the hardware state (PVE host, FAITHH VM, Chroma) and the alife repo. Those
 lines keep their own dates below; treat them as *asserted as of that date*.
 
 ## The July 2026 arcs (written 2026-07-11)
@@ -60,6 +68,12 @@ listed `alife_lineage` ~340k, `faithh_knowledge_base` ~56k, its `_v2` successor 
 - `governance_corpus` — **not on the live instance.**
 - the `_v2` collection — the only one of the four the record does not retire. Its current count was not
   re-checked; the ~34k figure is the July number.
+
+**Live since 2026-11-02 (note added 2026-12-25):** per FAITHH, the collections on the live instance are the
+bulk collection and `faithh_curated`. `faithh_curated` was not in the July snapshot. This line is *asserted*:
+it comes from the homelab promise ledger (2026-11, gap 11), this repo holds no receipt for it, and nothing
+was re-checked live. This repo also does not record whether the bulk collection is the July `_v2` collection,
+and it gives no current count for either one.
 
 Older docs that name the retired collections (`docs/experiments/alife_governance_seeding_v0.1.md`,
 `docs/alife/experiments/frequency-cascade-lineage.md`) describe the setup at the time they were written.
@@ -116,8 +130,9 @@ when Gen8 returns and the telemetry inputs are live again.
 ### FAITHH node — PARTIALLY RESTORED 2026-07-24
 
   Gen8 (`servicebox`) and NAS (`nas`) are back on the tailnet with key expiry disabled; ChromaDB — the
-  knowledge layer — is serving again with no data loss (as of 2026-07-24; several collections have since
-  moved out of Chroma — see the Chroma note above). **Still offline:** the PVE host and the FAITHH VM
+  knowledge layer — is serving again with no data loss (as of 2026-07-24; three of the July collections were
+  dropped from or moved out of Chroma by 2026-11-02, and the live set is the bulk collection and
+  `faithh_curated` — see the Chroma note above). **Still offline:** the PVE host and the FAITHH VM
   itself (VM 100, "WSL-Dev-Server"), pending the Proxmox rebuild. Telemetry/mining state remains frozen
   from the last pre-outage session.
 
@@ -125,7 +140,8 @@ when Gen8 returns and the telemetry inputs are live again.
 
 1. **FIRST CUT BUILT 2026-12-18:** the training **dataset** from the constitution + receipts is
    `data/training/constella_words.jsonl` (24 records: the 18 ledger rows + 6 tiered rules), rebuilt by
-   `scripts/build_training_dataset.py` and checked by `tests/test_build_training_dataset.py`. Still open:
+   `scripts/build_training_dataset.py` and checked by `tests/test_build_training_dataset.py` (both run in CI
+   since 2026-12-21). Still open:
    receipt *commands* (they live in alife, not here), Civic Tome entries (none in the new format yet), and
    merging the new work into old `main` on the Windows/Gen8 boxes. See `docs/governance/adaptive_loop.md`
    steps 5–7.
