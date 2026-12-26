@@ -38,6 +38,12 @@ jobs:
       - name: Training dataset is up to date
         run: python scripts/build_training_dataset.py --check
 
+      # Evidence bridge: does each ledger word name a command or test, and do its file paths exist?
+      # Report-only: no word names a command today, so the check would fail. Drop --report-only
+      # once the mapping doc carries the commands, and this step starts gating.
+      - name: Evidence bridge names a command per word (report only)
+        run: python scripts/check_bridge.py --report-only
+
       # Markdownlint
       - name: Set up Node
         uses: actions/setup-node@v7
