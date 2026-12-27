@@ -34,6 +34,10 @@ jobs:
       - name: Run Python tests
         run: python -m unittest discover -s tests
 
+      # Public sweep: fails on keys and ID numbers, lists personal details for a person to judge
+      - name: No keys in public files
+        run: python scripts/public_sweep.py
+
       # Training dataset: the committed JSONL must match what the builder generates
       - name: Training dataset is up to date
         run: python scripts/build_training_dataset.py --check
