@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Constella Framework \u2014 AI Review Master",
+    "version": "1.2",
+    "date": "2025-08-12",
+    "changelog": [
+      "Added Echo Code (biosonar) module",
+      "Added Black-Hole Analogs Set (universality table) as research module",
+      "Added Compression\u2192Emission Ladder document (theory-to-practice)",
+      "Added Phase-Flip Cosmogenesis (clearly speculative)",
+      "Added Acoustic Nodes Demo (counter-gravity via standing waves) pilot",
+      "Created Sky Lattice v0.1 and Echo Code v0.1 one-page PDFs"
+    ]
+  },
+  "threads_and_modules": {
+    "echo_code": {
+      "summary": "Biosonar-inspired active sensing for assistive mobility and robotics. Emit designed clicks/chirps; matched-filter echoes; build local maps.",
+      "components": [
+        "Signal design (FM/CF clicks)",
+        "Matched filtering / dechirp",
+        "Doppler estimation",
+        "Small mic array beamforming",
+        "SLAM loop"
+      ],
+      "use_cases": [
+        "Visually impaired mobility drills",
+        "Indoor micro-mapping",
+        "Low-power robot navigation"
+      ],
+      "deliverables": [
+        "Open-source mobile app prototype",
+        "Training protocol",
+        "Accuracy benchmarks vs canes/LiDAR"
+      ],
+      "status": "pilot"
+    },
+    "black_hole_analogs_set": {
+      "summary": "Universality table of 'black-hole-like' sinks across scales: CPA optics, acoustic/BEC horizons, ring cavities, metamaterial absorbers, lysosome/proteasome, fungal hubs.",
+      "deliverables": [
+        "Analogy table (CSV)",
+        "Two plots: critical coupling spectrum; on-resonance reflectivity curve",
+        "Methods note for tabletop demos"
+      ],
+      "status": "planned"
+    },
+    "compression_emission_ladder": {
+      "summary": "Guide mapping compression inputs (gas, plasma, solid) to dominant emission relief channels (photons, phonons, particles, flows) and design implications for Eden/Harmony.",
+      "deliverables": [
+        "One-page reference",
+        "Examples and thresholds"
+      ],
+      "status": "planned"
+    },
+    "phase_flip_cosmogenesis": {
+      "summary": "Speculative origin story: parallel weakly coupled 'sheets' with a phase flip forming domain walls that radiate, nucleate rings/bubbles, and stabilize as solitonic structures.",
+      "status": "speculative",
+      "notes": [
+        "Kept narrative-only; not used for siting or policy"
+      ]
+    }
+  },
+  "pilots": {
+    "acoustic_nodes_demo_v0_1": {
+      "protocol": "40 kHz phased-array or transducer + curved reflector to create standing nodes; levitate 1\u20133 mm polystyrene beads; shift phase to show node collapse.",
+      "metrics": [
+        "Stable levitation time",
+        "Node position reproducibility (mm)",
+        "Drop on phase shift (\u03bb/4)"
+      ],
+      "safety": [
+        "Hearing/pet safety (ultrasound leakage)",
+        "No loose beads near intakes"
+      ],
+      "success": "Demonstrate counter-gravity trapping and controlled release; produce short video + methods"
+    }
+  },
+  "glossary": {
+    "Sky Lattice": "Atmospheric micro\u2011nowcasting layer using infrasound/pressure cues + open radar fusion.",
+    "Echo Code": "Biosonar-inspired active sensing module (assistive and robotics).",
+    "Black\u2011Hole Analogs Set": "Table and demos of perfect-absorber/horizon analogs across physics and biology.",
+    "Compression\u2192Emission Ladder": "Design guide mapping compression to preferred emission channels.",
+    "Phase\u2011Flip Cosmogenesis": "Speculative phase\u2011defect origin narrative (sandboxed)."
+  },
+  "assets": {
+    "sky_lattice_onepager_pdf": "/mnt/data/Sky_Lattice_v0_1_OnePager.pdf",
+    "echo_code_onepager_pdf": "/mnt/data/Echo_Code_v0_1_OnePager.pdf"
+  },
+  "ai_review_prompts": [
+    "Assess Echo Code v0.1: are matched-filter and small-array methods sufficient for safe assistive use? Propose benchmarks and a bias/safety review.",
+    "Black-Hole Analogs: verify the analogy table for accuracy; suggest two reproducible tabletop demos.",
+    "Compression\u2192Emission Ladder: check examples and thresholds; recommend where Eden/Harmony can apply it.",
+    "Phase-Flip Cosmogenesis: identify precise points where metaphor diverges from established physics; propose safe wording."
+  ]
+}
