@@ -12,7 +12,7 @@ nothing deployed.
 
 **Proven (has receipts):**
 
-- **~16 sandbox words** (`civic-floor`, `targeted-floor`, `reintegration-over-exclusion`, ...) reproduce
+- **14 sandbox words** (`civic-floor`, `targeted-floor`, `reintegration-over-exclusion`, ...) reproduce
   across seeds in the bit-exact Rust sim. They are proven *in simulation only*.
 - **The tier discipline is applied in running code:** homelab `pipeline/extract.py` and `promote.py`, FAITHH
   `source_tier.py`, and the learning loop (v0.2, running on Gen8). This proves the rule is *used*, not that it
@@ -79,6 +79,7 @@ Tier is the claim's current label in this repo. **Source** is where it's written
 - **S6** Dissolution as a survival strategy (Exp 7). *Python only; C2 found it doesn't map to Penumbra.*
 - **S7** `niche-maintains-diversity`. Confirmed in alife (Rust, **6 of 8 seeds**), but this repo's mapping still says "no word yet" while four governance docs cite it as a receipt. **Drift**, and 6/8 is thin.
 - **S8** Any sim word holds for real people. The mapping's own warning: novel findings "require empirical validation in human systems". **The biggest gap.**
+- **S9** Regular cycles converge a population on one strategy (`convergence-under-cycles`). `alife_evidence_mapping.md`. *Asserted since 2026-12-31; it was listed as confirmed, but the alife section it cites says "not a new confirmed word".*
 
 ### Constitution: numbers and values
 
