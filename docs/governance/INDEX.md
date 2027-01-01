@@ -12,8 +12,8 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
   (Rust port `alife-core`, Python exps 0–9) and `CONSTELLA_TO_EXPERIMENTS.md` (the
   concept→experiment→vocabulary pipeline + the 2026-07 UCF floor findings v1–v3).
 - **The link doc:** `alife_evidence_mapping.md` (below) crosses the gap — now **fully synced** through the
-  C-batch (~16 words, zero drift). The whole pipeline (sandbox → constitution → record → dataset → model →
-  self-amendment) is mapped in `adaptive_loop.md` — the capstone.
+  C-batch (14 confirmed words, limits and negatives included). The whole pipeline (sandbox → constitution →
+  record → dataset → model → self-amendment) is mapped in `adaptive_loop.md` — the capstone.
 
 ## The canonical specs
 
@@ -47,8 +47,9 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
 - **B — `map_of_intent.md` is a stub** (the corrupt shell fragment was replaced with a placeholder;
   no recoverable history). Still needs authoring — low priority.
 - **C — evidence mapping fully synced (through the C-batch, 2026-07-11).**
-  `alife_evidence_mapping.md` now carries **~16 confirmed words** with tiers + a word-status ledger, kept
-  at **zero drift** from `~/Projects/alife/CONSTELLA_TO_EXPERIMENTS.md` via PRs #62–65 (claims here,
+  `alife_evidence_mapping.md` now carries **14 confirmed words** (limits and negatives included) with
+  tiers + a word-status ledger, kept at **zero drift** from
+  `~/Projects/alife/CONSTELLA_TO_EXPERIMENTS.md` via PRs #62–65 (claims here,
   receipts there). ✅ The **term-collision is RESOLVED** — `ucf.md` now has its "Two floors under one name"
   section (unconditional *dignity* floor vs targeted *diversity-maintenance* pulse). The three-mechanism
   finding also gained a scope caveat (context-dependent under cyclical drain).
@@ -56,6 +57,8 @@ maintenance floor" that `alife_evidence_mapping.md` already specified in March 2
   2026-07-10 but this repo's ledger still said "no word yet"; the word is now in the ledger (PR #79). The
   2026-12-17 review pass could not re-read the alife repo, so "zero drift" is **as of 2026-12-11**, not
   re-verified since.
+  **Second drift found and fixed 2026-12-31:** the ledger listed `convergence-under-cycles` as confirmed, but
+  the alife section it cites says "not a new confirmed word"; it is now asserted, which takes the count to 14.
 - **D — Proof of Life duplicate RESOLVED ✅ (2026-12-18).** `rfcs/001-proof-of-life-consensus.md` is
   canonical (it is still a draft RFC, and STATUS, the root README and RFC 002 track it there).
   `docs/governance/proof_of_life_consensus.md` is now a short pointer to it; the two had been

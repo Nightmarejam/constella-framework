@@ -37,7 +37,8 @@ lines keep their own dates below; treat them as *asserted as of that date*.
 Since the July-2 core pass (below), two major arcs landed:
 
 **1. The sandbox earned its vocabulary.** The ALife repo (`~/Projects/alife`) reached **~16 confirmed
-words**, each with boundaries — `civic-floor`, `anticipation`, `metabolic-thrift`, `targeted-floor`,
+words** (14 on the ledger as of 2026-12-31), each with boundaries — `civic-floor`, `anticipation`,
+`metabolic-thrift`, `targeted-floor`,
 `founding-diversity`, `entrainment`, `adaptation-speed-limit`, `reintegration-over-exclusion`,
 `transmission-trades-diversity`, `niche-maintains-diversity` — plus honest negatives (the discipline held;
 no faked receipts). All synced into `docs/governance/alife_evidence_mapping.md` with **zero drift** (sync

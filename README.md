@@ -30,8 +30,9 @@ Rust simulation) that *earns* its principles as **reproducible receipts.** Each 
 across many random seeds; it becomes a **confirmed word** only if it reproduces — and it is honestly marked
 **refuted** if it doesn't (the retired "89.2%" figure is kept and struck, never hidden).
 
-~16 confirmed words back the constitution today — e.g. *civic-floor → resilience*, *reintegration beats
-exclusion*, *a persistent niche maintains the diversity a uniform standard converges away* — each with its
+14 confirmed words (limits and negative results included) back the constitution today — e.g.
+*civic-floor → resilience*, *reintegration beats exclusion*, *a persistent niche maintains the diversity a
+uniform standard converges away* — each with its
 boundary conditions and a runnable command. The [evidence bridge](docs/governance/alife_evidence_mapping.md)
 maps every claim to its receipt at **zero drift.** It is the framework's own honesty rule applied to
 itself: a claim is only as strong as its receipt.

@@ -158,6 +158,12 @@ are transitional scaffolding. They peak during system
 fragility and fade when stability is established. This is
 structurally healthy behavior, not a failure mode.
 
+**2026-07-11 — a later test did not reproduce this** *(note added 2026-12-31)*. A Rust attempt
+(`transitional-scaffolding`, 10 seeds) saw the peak-then-fade shape in only 4 of 8 surviving populations,
+and it did not track stabilization. Alife records it as "attempted, not reproduced" and says that setup
+lacks Exp 9's founding dynamic. The finding above rests on the Python Exp 9 run alone: treat it as
+*asserted*.
+
 > **2026-07-09 — direct receipt for the *core* restorative-justice claim.** A Rust agent-vs-agent
 > experiment (`pen` mode) confirmed *restorative over punitive*: harm ignored → collapse; restorative
 > (repair + reintegrate) beats punitive (exclude) on survival, population and diversity, decisively. See
@@ -365,7 +371,7 @@ ALife dynamics.
 |---|---|---|
 | UCF requires participation gate | Simulation (Exp 6 vs 9) | Ostrom (1990), UBI literature |
 | Penumbra as diversity maintenance | Simulation (Exp 9) | Novel — not in existing literature |
-| Gamer lifecycle as scaffolding | Simulation (Exp 9) | Novel — not in existing literature |
+| Gamer lifecycle as scaffolding | Simulation (Exp 9 only; a 2026-07-11 Rust test did not reproduce it) | Novel — not in existing literature |
 | Founding diversity is load-bearing | Simulation (Exp 8b) | Organizational founding theory |
 | Civic Tome as anticipation mechanism | Simulation (Exp 3) | Partial — pattern memory literature |
 | Dissolution as survival strategy | Simulation (Exp 7) | Evolutionary escape, civil rights history |
@@ -464,8 +470,16 @@ Evidence: `SEASONS_EXPERIMENT_SPEC.md` (Rust, multi-seed).
 
 Evidence: `SYNTHESIS.md`.
 
-- **Convergence-under-cycles (confirmed).** *Predictable* cyclical pressure — intensity cycles AND
-  direction-flipping cycles — drives the population to **converge** on one robust strategy, not diversify.
+- **Convergence-under-cycles (~~confirmed~~ asserted since 2026-12-31).** *Predictable* cyclical pressure —
+  intensity cycles AND direction-flipping cycles — tends to drive the population to **converge** on one robust
+  strategy, not diversify.
+  - *Correction (2026-12-31).* This entry and the ledger said *confirmed*, citing alife's
+    `SEASONS_EXPERIMENT_SPEC.md`, Step 4. That section's own status line reads "honest partial-negative /
+    boundary, not a new confirmed word", and it names no seeds. A re-run of the direction-flipping case
+    (period 800, 14 seeds, 3 penalty strengths) left 31 of 42 populations alive: 27 ended with one group, and 4
+    kept both. Under rule 1 of [`confirmability.md`](../reference/confirmability.md) (no promotion without a
+    receipt), the word is asserted until a recorded multi-seed run backs it. Buffering (Step 2) is a separate
+    finding and is unchanged.
 - **The predictability law (ASSERTED — a pattern across confirmed results, not itself confirmed):**
   *predictability of environmental change governs the optimal strategy and the value of every
   intervention.* Predictable → converge (a diversity floor is overhead). Unpredictable, niche-opening
@@ -599,7 +613,8 @@ seeds). The "no word yet" above is the 2026-07-09 state, kept as history. Six of
 | civic-floor is context-dependent (cyclical drain → overshoot) | **confirmed boundary** | SEASONS Step 3 |
 | anticipation (conditional on global/predictable pressure) | **confirmed (bounded)** | exp3 V2 — supersedes 89.2% |
 | metabolic-thrift (cheap regulation wins; torpor purged) | **confirmed refinement** | SEASONS Step 1 |
-| buffering; convergence-under-cycles | **confirmed** | SEASONS Steps 2 & 4 |
+| buffering | **confirmed** | SEASONS Step 2 |
+| convergence-under-cycles | **asserted** (was confirmed until 2026-12-31) | SEASONS Step 4, which calls it "not a new confirmed word" |
 | targeted-floor → stable-adaptive regime | **confirmed** | B2 (Exp 9 in Rust); `ucf.md` |
 | unconditional-floor → stasis; no-floor → gamble | **confirmed negatives** | B2 |
 | founding-diversity (load-bearing; must precede the crisis) | **confirmed** | B4 (Exp 8b in Rust) |
@@ -621,7 +636,8 @@ the count of confirmed words is tracked as the sandbox earns them.
 ---
 
 *Document owner: Jonathan Morales*
-*Last updated: 2026-12-17 (review pass: entrainment home noted; no tier or receipt changed). Before that:
-2026-12-11 (`niche-maintains-diversity` synced), 2026-07-09 (C3 word-sync + entrainment re-home), March 2026.*
+*Last updated: 2026-12-31 (`convergence-under-cycles` lowered from confirmed to asserted; gamer-lifecycle
+non-reproduction noted). Before that: 2026-12-17 (review pass: entrainment home noted; no tier or receipt
+changed), 2026-12-11 (`niche-maintains-diversity` synced), 2026-07-09 (C3 word-sync + entrainment re-home), March 2026.*
 *Next update: After Exp 10 or first pilot data*
 *Never delete entries — mark as superseded if revised*

@@ -69,7 +69,7 @@ reflectively, and safely:**
 
 | step | status |
 |---|---|
-| 1 sandbox → receipts | ✅ built (~16 confirmed words) |
+| 1 sandbox → receipts | ✅ built (14 confirmed words, limits and negatives included) |
 | 2 constitution grounded | ✅ built (evidence bridge, zero drift) |
 | 3 new boundaries → test | 🟡 in progress (heart-layer drafted; boundaries await evidence) |
 | 4 Civic Tome record | 🟡 structure built (entry format); real entries pending |
