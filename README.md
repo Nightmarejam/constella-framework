@@ -91,4 +91,6 @@ traces each idea from origin to today.
 
 ---
 
-© Constella — v1.6.0 · consumes the [Celestial Equilibrium](https://github.com/Nightmarejam/celestial-equilibrium) doctrine as a submodule.
+© Constella — v1.6.0 (as of 2026-12-29: still the newest version this repo names; the newest framework
+snapshot is [`constella_1.6.md`](docs/frameworks/constella_1.6.md), the newest git tag is `v1.5.6`, and
+no v1.6.0 tag or changelog entry exists) · consumes the [Celestial Equilibrium](https://github.com/Nightmarejam/celestial-equilibrium) doctrine as a submodule.
