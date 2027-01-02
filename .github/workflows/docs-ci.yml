@@ -42,10 +42,12 @@ jobs:
       - name: Training dataset is up to date
         run: python scripts/build_training_dataset.py --check
 
-      # Evidence bridge: does each ledger word name a command or test, and do its file paths exist?
-      # Report-only: no word names a command today, so the check would fail. Drop --report-only
-      # once the mapping doc carries the commands, and this step starts gating.
-      - name: Evidence bridge names a command per word (report only)
+      # Evidence bridge: does each ledger word name a command or test, do its file paths exist,
+      # and does the ledger agree word by word with ALife's own list (data/alife_words.json)?
+      # Report-only: on main no word names a command, and the ledger and ALife's list differ
+      # by seven words, so the check would fail. Drop --report-only once both are settled,
+      # and this step starts gating.
+      - name: Evidence bridge names a command per word and matches ALife's word list (report only)
         run: python scripts/check_bridge.py --report-only
 
       # Markdownlint
