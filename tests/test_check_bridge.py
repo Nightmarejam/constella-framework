@@ -55,6 +55,45 @@ FILES = {
 }
 
 
+def alife_word(word, tier, boundary=None):
+    entry = {"word": word, "tier": tier, "boundary": None}
+    if boundary:
+        entry["boundary"] = {"tier": boundary}
+    return entry
+
+
+# An ALife list and name table that agree with SAMPLE's ledger, word for word.
+SAMPLE_WORDS = [
+    alife_word("alpha", "confirmed"),
+    alife_word("beta", "confirmed"),
+    alife_word("gamma", "candidate"),
+    alife_word("finding", "asserted"),
+    alife_word("bare", "asserted"),
+]
+SAMPLE_TABLE = {
+    "alpha-word": ("alpha",),
+    "beta-word": ("beta",),
+    "gamma-word": ("gamma",),
+    "a finding with no block": ("finding",),
+    "bare finding": ("bare",),
+}
+
+
+def sample_alife(words=None, matches_commit=True):
+    return {
+        "file": "data/alife_words.json",
+        "commit": "c0ffee",
+        "sha256": "abc123",
+        "matches_commit": matches_commit,
+        "words": SAMPLE_WORDS if words is None else words,
+    }
+
+
+def ledger(*rows):
+    """Minimal check results: (word, tier cell) pairs."""
+    return [{"word": word, "tier": tier, "line": 10 + i} for i, (word, tier) in enumerate(rows)]
+
+
 def by_word(results):
     return {result["word"]: result for result in results}
 
@@ -175,7 +214,7 @@ class CheckLinesTest(unittest.TestCase):
 class MainTest(unittest.TestCase):
     """main() against a throwaway repo, so the result does not depend on the real doc."""
 
-    def run_main(self, doc_text, argv):
+    def run_main(self, doc_text, argv, words=None, matches_commit=True):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             doc = repo / "docs" / "governance" / "mapping.md"
@@ -192,6 +231,10 @@ class MainTest(unittest.TestCase):
             real_check = cb.check
             with mock.patch.object(
                 cb, "check", lambda: real_check(repo, "docs/governance/mapping.md")
+            ), mock.patch.object(
+                cb, "load_alife_words", lambda: sample_alife(words, matches_commit)
+            ), mock.patch.object(
+                cb, "NAME_TABLE", SAMPLE_TABLE
             ), contextlib.redirect_stdout(fake_stdout):
                 code = cb.main(argv)
                 fake_stdout.flush()
@@ -209,14 +252,18 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("[NONE] beta-word", out)
 
+    def run_passing(self, **kwargs):
+        """The doc without its two failing rows, and an ALife list without those two words."""
+        words = [w for w in SAMPLE_WORDS if w["word"] not in ("beta", "bare")]
+        table = {k: v for k, v in SAMPLE_TABLE.items() if k not in ("beta-word", "bare finding")}
+        with mock.patch.dict(SAMPLE_TABLE, table, clear=True):
+            return self.run_main(self.passing_doc(), [], words=words, **kwargs)
+
     def test_exit_0_when_every_word_names_something(self):
-        passing = "\n".join(
-            line for line in SAMPLE.splitlines()
-            if not line.startswith(("| beta-word", "| bare finding"))
-        )
-        code, out = self.run_main(passing, [])
+        code, out = self.run_passing()
         self.assertEqual(code, 0)
         self.assertIn("3 words: 3 name a command or test, 0 name none.", out)
+        self.assertIn("0 drift items", out)
 
     def test_json_output(self):
         import json
@@ -224,8 +271,165 @@ class MainTest(unittest.TestCase):
         code, out = self.run_main(SAMPLE, ["--json"])
         self.assertEqual(code, 1)
         data = json.loads(out)
-        self.assertEqual(len(data), 5)
-        self.assertEqual(data[0]["word"], "alpha-word")
+        self.assertEqual(len(data["words"]), 5)
+        self.assertEqual(data["words"][0]["word"], "alpha-word")
+        self.assertEqual(data["drift"], [])
+        self.assertEqual(data["alife_words"]["commit"], "c0ffee")
+        self.assertNotIn("words", data["alife_words"])
+
+    def passing_doc(self):
+        return "\n".join(
+            line for line in SAMPLE.splitlines()
+            if not line.startswith(("| beta-word", "| bare finding"))
+        )
+
+    def test_exit_1_on_drift_even_when_every_word_names_something(self):
+        # beta and bare are still in ALife's list, but their ledger rows are gone
+        code, out = self.run_main(self.passing_doc(), [])
+        self.assertEqual(code, 1)
+        self.assertIn("3 words: 3 name a command or test, 0 name none.", out)
+        self.assertIn("ALife words the ledger does not have: 2", out)
+        self.assertIn("[DRIFT] beta  (ALife tier: confirmed)", out)
+        self.assertIn("[DRIFT] bare finding  (paired with bare)", out)
+        self.assertIn("Name table rows that match no ledger word: 2", out)
+
+    def test_report_prints_the_alife_commit(self):
+        code, out = self.run_main(SAMPLE, ["--report-only"])
+        self.assertEqual(code, 0)
+        self.assertIn("copied from the alife repo at commit c0ffee", out)
+        self.assertIn("alife: alpha (confirmed)", out)
+        self.assertIn("0 drift items between the ledger and ALife's word list (5 ALife words).", out)
+
+    def test_exit_1_when_the_copy_is_not_the_recorded_one(self):
+        code, out = self.run_passing(matches_commit=False)
+        self.assertEqual(code, 1)
+        self.assertIn("COPY CHANGED", out)
+
+
+class LedgerTierTest(unittest.TestCase):
+    def test_tiers_in_alife_spelling(self):
+        self.assertEqual(cb.ledger_tier("confirmed"), "confirmed")
+        self.assertEqual(cb.ledger_tier("confirmed boundary"), "confirmed-boundary")
+        self.assertEqual(cb.ledger_tier("confirmed negatives"), "confirmed-negative")
+        self.assertEqual(cb.ledger_tier("REFUTED"), "refuted")
+
+    def test_other_notes_are_not_tiers(self):
+        self.assertEqual(cb.ledger_tier("confirmed (bounded)"), "confirmed")
+        self.assertEqual(cb.ledger_tier("confirmed refinement"), "confirmed")
+        self.assertEqual(cb.ledger_tier("asserted (was confirmed until 2026-12-31)"), "asserted")
+        self.assertEqual(cb.ledger_tier("refuted (general); bounded to differential stress"), "refuted")
+
+    def test_unknown_tier(self):
+        self.assertIsNone(cb.ledger_tier("maybe"))
+
+
+class CompareWordsTest(unittest.TestCase):
+    def kinds(self, drift):
+        return [(item["kind"], item.get("ledger_word"), item.get("alife_word")) for item in drift]
+
+    def test_no_drift_when_both_sides_agree(self):
+        results = ledger(("One (note)", "confirmed"), ("two", "candidate"))
+        words = [alife_word("one", "confirmed"), alife_word("two", "candidate")]
+        table = {"One (note)": ("one",), "two": ("two",)}
+        self.assertEqual(cb.compare_words(results, words, table), [])
+
+    def test_ledger_word_alife_does_not_list(self):
+        results = ledger(("one", "confirmed"), ("extra", "confirmed"))
+        drift = cb.compare_words(results, [alife_word("one", "confirmed")], {"one": ("one",)})
+        self.assertEqual(self.kinds(drift), [("ledger_only", "extra", None)])
+        self.assertEqual(drift[0]["line"], 11)
+
+    def test_same_spelling_is_not_matched_without_a_table_row(self):
+        # never by guessing: identical names still need a row in the table
+        drift = cb.compare_words(ledger(("one", "confirmed")), [alife_word("one", "confirmed")], {})
+        self.assertEqual(
+            self.kinds(drift), [("ledger_only", "one", None), ("alife_only", None, "one")]
+        )
+
+    def test_table_points_at_a_word_alife_dropped(self):
+        drift = cb.compare_words(ledger(("one", "confirmed")), [], {"one": ("uno",)})
+        self.assertEqual(self.kinds(drift), [("ledger_only", "one", "uno")])
+        self.assertIn("uno", drift[0]["detail"])
+
+    def test_alife_word_the_ledger_does_not_have(self):
+        words = [alife_word("one", "confirmed"), alife_word("new", "candidate")]
+        drift = cb.compare_words(ledger(("one", "confirmed")), words, {"one": ("one",)})
+        self.assertEqual(self.kinds(drift), [("alife_only", None, "new")])
+        self.assertEqual(drift[0]["alife_tier"], "candidate")
+
+    def test_tier_differs(self):
+        results = ledger(("one", "confirmed (thin)"), ("two", "maybe"))
+        words = [alife_word("one", "candidate"), alife_word("two", "asserted")]
+        drift = cb.compare_words(results, words, {"one": ("one",), "two": ("two",)})
+        self.assertEqual(
+            self.kinds(drift), [("tier_differs", "one", "one"), ("tier_differs", "two", "two")]
+        )
+        self.assertEqual(drift[0]["ledger_tier"], "confirmed (thin)")
+        self.assertEqual(drift[0]["alife_tier"], "candidate")
+
+    def test_boundary_is_its_own_entry(self):
+        words = [alife_word("floor", "confirmed", boundary="confirmed-boundary")]
+        results = ledger(("floor", "confirmed"), ("floor is bounded", "confirmed boundary"))
+        table = {"floor": ("floor",), "floor is bounded": ("floor/boundary",)}
+        self.assertEqual(cb.compare_words(results, words, table), [])
+        drift = cb.compare_words(results[:1], words, {"floor": ("floor",)})
+        self.assertEqual(self.kinds(drift), [("alife_only", None, "floor/boundary")])
+
+    def test_one_row_can_stand_for_two_alife_words(self):
+        words = [alife_word("a", "confirmed-negative"), alife_word("b", "confirmed")]
+        drift = cb.compare_words(ledger(("a; b", "confirmed negatives")), words, {"a; b": ("a", "b")})
+        self.assertEqual(self.kinds(drift), [("tier_differs", "a; b", "b")])
+
+    def test_table_row_for_a_ledger_word_that_is_gone(self):
+        drift = cb.compare_words([], [alife_word("one", "confirmed")], {"old name": ("one",)})
+        self.assertEqual(
+            self.kinds(drift), [("table_stale", "old name", "one"), ("alife_only", None, "one")]
+        )
+
+    def test_render_lists_each_drifting_word(self):
+        results = ledger(("one", "confirmed"), ("extra", "asserted"))
+        words = [alife_word("one", "candidate"), alife_word("new", "refuted")]
+        drift = cb.compare_words(results, words, {"one": ("one",)})
+        text = "\n".join(cb.render_drift(drift, sample_alife(words)))
+        self.assertIn("Ledger words ALife does not list: 1", text)
+        self.assertIn("[DRIFT] extra  (line 11, tier: asserted)", text)
+        self.assertIn("ALife words the ledger does not have: 1", text)
+        self.assertIn("[DRIFT] new  (ALife tier: refuted)", text)
+        self.assertIn("Words whose tier differs: 1", text)
+        self.assertIn("[DRIFT] one  (line 10, tier: confirmed) vs one (ALife tier: candidate)", text)
+
+
+class AlifeWordsFileTest(unittest.TestCase):
+    """The committed copy of ALife's list, and the table that reads it."""
+
+    def test_copy_is_the_one_recorded_for_the_commit(self):
+        alife = cb.load_alife_words()
+        self.assertTrue(alife["matches_commit"], "update ALIFE_WORDS_COMMIT and ALIFE_WORDS_SHA256")
+        self.assertRegex(alife["commit"], r"^[0-9a-f]{40}$")
+        self.assertEqual(alife["file"], "data/alife_words.json")
+
+    def test_words_are_unique_and_carry_a_tier(self):
+        words = cb.load_alife_words()["words"]
+        names = [word["word"] for word in words]
+        self.assertEqual(len(names), len(set(names)))
+        for word in words:
+            self.assertTrue(word["tier"])
+
+    def test_wrong_schema_version_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "words.json").write_text('{"schema_version": 2, "words": []}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                cb.load_alife_words(Path(tmp), "words.json")
+
+    def test_crlf_checkout_hashes_the_same(self):
+        raw = (REPO / cb.ALIFE_WORDS_FILE).read_bytes().replace(b"\r\n", b"\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "words.json").write_bytes(raw.replace(b"\n", b"\r\n"))
+            self.assertTrue(cb.load_alife_words(Path(tmp), "words.json")["matches_commit"])
+
+    def test_no_alife_entry_is_paired_twice(self):
+        targets = [target for row in cb.NAME_TABLE.values() for target in row]
+        self.assertEqual(len(targets), len(set(targets)))
 
 
 class RealDocTest(unittest.TestCase):
